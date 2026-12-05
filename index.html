@@ -54,12 +54,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Pixelify San
 </div>
 
 <style>
-.hud{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px max(4vw,14px);font-size:13px}
+.hud{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:flex-end;gap:12px;align-items:center;padding:14px max(4vw,14px);font-size:13px}
 .snd{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:0;padding:9px 12px;min-height:40px;cursor:pointer}
 .snd:focus-visible,.btn:focus-visible{outline:3px dashed var(--lav);outline-offset:8px}
 </style>
 <header class="hud pf">
-  <a class="snd px pf tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>&nbsp;TAHANAN</a>
   <button class="snd px pf" id="snd" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg>&nbsp;ON</button>
 </header>
 
@@ -159,37 +158,46 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
 </section>
 
 <style>
-#end .big{width:min(48vw,190px,26vh);fill:var(--pink);image-rendering:pixelated;animation:beat 1s steps(2) infinite;filter:drop-shadow(6px 6px 0 var(--sh))}
+#end .big{width:min(36vw,140px,20vh);fill:var(--pink);image-rendering:pixelated;animation:beat 1s steps(2) infinite;filter:drop-shadow(6px 6px 0 var(--sh))}
 @keyframes beat{50%{transform:scale(1.1)}}
 .ach{display:flex;flex-direction:column;gap:10px;background:var(--paper);padding:18px 22px;width:100%}
 .ach small{font-size:12px;color:var(--lav)}
 .ach strong{font-size:clamp(15px,4.2vw,19px);line-height:1.5;font-weight:400}
 .sign{margin:0;font-size:20px}
+.reply{width:100%;background:var(--paper);padding:20px;display:flex;flex-direction:column;gap:10px;text-align:left;margin-top:8px}
+.reply label,.reply.sent .pf{font-size:13px;line-height:1.6;color:var(--ink)}
+.reply.sent{align-items:center;text-align:center}
+.reply.sent .pf{display:inline-flex;align-items:center;gap:10px;color:var(--pink)}
+.reply[hidden]{display:none}
+.rsub{margin:0;font-size:16px;opacity:.8}
+#msg{font:inherit;font-size:17px;line-height:1.5;color:var(--ink);background:#fff;border:3px solid var(--ink);padding:12px;resize:vertical;min-height:120px;width:100%}
+#msg:focus-visible{outline:3px dashed var(--lav);outline-offset:3px}
+.rrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#cnt{font-size:14px;opacity:.7}
+.rstat{margin:0;font-size:15px;min-height:1.4em}
+.rstat.err{color:#c4174a}
+#end{padding-bottom:24px}
 </style>
 <section class="scr" id="end" hidden>
   <svg class="big" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg>
   <div class="ach px in pf"><small><svg class="i" aria-hidden="true"><use href="#i-star"/></svg> ACHIEVEMENT UNLOCKED <svg class="i" aria-hidden="true"><use href="#i-star"/></svg></small><strong id="ach">Someone is rooting for you</strong></div>
   <p class="sign"><span id="sign"></span> <svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg></p>
-  <p class="hint" style="margin:0">Tahanan by Adie (instrumental)</p>
-  <a class="btn alt px tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener" style="text-decoration:none"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg> A SONG FOR YOU</a>
+  <form class="reply px" id="replyForm" novalidate>
+    <label class="pf" for="msg">Do you have a message as well?</label>
+    <p class="rsub">Reply here. It goes straight to Jef.</p>
+    <textarea id="msg" maxlength="2000" rows="5" placeholder="Type your reply..."></textarea>
+    <div class="rrow"><span id="cnt">0 / 2000</span><button class="btn px" type="submit" id="sendBtn">SEND <svg class="i" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+    <p class="rstat" id="rstat" role="status"></p>
+  </form>
+  <div class="reply px sent" id="sentBox" hidden>
+    <span class="pf"><svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg> MESSAGE SENT <svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg></span>
+    <p class="rsub">Jef will get your reply. Thank you for reading.</p>
+    <button class="btn alt px" type="button" id="againReply">WRITE ANOTHER</button>
+  </div>
   <button class="btn px" id="againBtn"><svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg> READ AGAIN</button>
 </section>
 </main>
 
-<style>
-.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;width:min(92vw,330px);background:var(--paper);padding:8px}
-.dock[hidden]{display:none}
-.dock .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;margin-bottom:6px}
-.dock .bar span{display:inline-flex;align-items:center;gap:8px}
-.dock .x{font:inherit;font-size:13px;color:var(--ink);background:var(--soft);border:0;width:36px;height:36px;cursor:pointer}
-.vid{position:relative;aspect-ratio:16/9;background:var(--ink)}
-.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
-body.docked main{padding-bottom:calc(min(92vw,330px) * .5625 + 84px)}
-</style>
-<aside class="dock px pf" id="dock" hidden aria-label="Now playing: Tahanan">
-  <div class="bar"><span><svg class="i" aria-hidden="true"><use href="#i-note"/></svg>NOW PLAYING: TAHANAN</span><button class="x px pf" id="dockX" aria-label="Stop and close the player">X</button></div>
-  <div class="vid"><div id="yt"></div></div>
-</aside>
 
 <script>
 {
@@ -285,64 +293,11 @@ function stopMusic() {
   m.gain.cancelScheduledValues(now); m.gain.setValueAtTime(m.gain.value, now); m.gain.linearRampToValueAtTime(0, now + .4);
   setTimeout(() => m.disconnect(), 600);
 }
-/* Tahanan plays inside the page through YouTube's official embed; if the
-   embed is blocked or not ready, the 8-bit lullaby plays and the link opens YouTube */
-const YT_ID = 'vh3quIt8Xn8';
-let yt = null, ytReady = false, ytFailed = false, ytOn = false, ytWant = false, ytWait = null;
-window.onYouTubeIframeAPIReady = () => {
-  try {
-    yt = new YT.Player('yt', {
-      videoId: YT_ID,
-      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
-      events: {
-        onReady: () => { ytReady = true; clearTimeout(ytWait); if (ytWant) { try { yt.playVideo(); } catch (e) {} } },
-        onError: () => { ytFail(); },
-        onStateChange: e => { if (e.data === 0) yt.playVideo(); }
-      }
-    });
-  } catch (e) { ytFailed = true; }
-};
-(function () {
-  const tag = document.createElement('script');
-  tag.src = 'https://www.youtube.com/iframe_api';
-  tag.onerror = () => { ytFail(); };
-  document.head.appendChild(tag);
-})();
-function ytFail() {
-  if (ytFailed) return;
-  ytFailed = true; ytWant = false; clearTimeout(ytWait);
-  closeDock(); if (sound && opened) startMusic();
-}
-function playTahanan() {
-  if (ytFailed) return false;
-  stopMusic();
-  $('dock').hidden = false; document.body.classList.add('docked');
-  ytWant = true; ytOn = true;
-  if (ytReady) { try { yt.playVideo(); } catch (e) {} }
-  else { clearTimeout(ytWait); ytWait = setTimeout(() => { if (!ytReady) ytFail(); }, 8000); }
-  if (!sound) { sound = true; label(); }
-  return true;
-}
-function closeDock() {
-  try { yt && ytReady && yt.pauseVideo(); } catch (e) {}
-  ytOn = false; ytWant = false;
-  $('dock').hidden = true; document.body.classList.remove('docked');
-}
-function label() {
-  $('snd').innerHTML = ICON.note + '&nbsp;' + (sound ? 'ON' : 'OFF');
-  $('snd').setAttribute('aria-pressed', sound);
-}
-function startSong() { if (!playTahanan()) startMusic(); }
 function setSound(on) {
-  sound = on; label();
-  if (on) {
-    beep(660, .06, .04);
-    if (ytOn) { try { yt.playVideo(); } catch (e) {} }
-    else if (opened) startMusic();
-  } else {
-    stopMusic();
-    if (ytOn) { try { yt.pauseVideo(); } catch (e) {} }
-  }
+  sound = on;
+  $('snd').innerHTML = ICON.note + '&nbsp;' + (on ? 'ON' : 'OFF');
+  $('snd').setAttribute('aria-pressed', on);
+  if (on) { beep(660, .06, .04); if (opened) startMusic(); } else stopMusic();
 }
 
 function show(id) {
@@ -389,7 +344,7 @@ $('openBtn').addEventListener('click', () => {
   const st = $('start');
   $('openBtn').disabled = true; $('openBtn').classList.remove('blink');
   tune([523, 659, 784, 1047]);
-  opened = true; if (sound) startSong();
+  opened = true; startMusic();
   st.classList.add('open');
   const wait = reduce ? 0 : 1;
   setTimeout(() => { const env = $('env'); env.insertBefore($('flap'), $('paper')); st.classList.add('rise'); }, 480 * wait);
@@ -407,11 +362,40 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') $('backBtn').click();
 });
 $('snd').addEventListener('click', () => setSound(!sound));
-document.querySelectorAll('.tah').forEach(a => a.addEventListener('click', e => {
-  if (playTahanan()) { e.preventDefault(); return; }
-  if (music) setSound(false);
-}));
-$('dockX').addEventListener('click', closeDock);
+/* reply form: sends to Jef's email through Web3Forms */
+const REPLY_KEY = '';
+const msg = $('msg'), rstat = $('rstat'), sendBtn = $('sendBtn');
+const DRAFT = 'cheng-reply-draft';
+try { msg.value = localStorage.getItem(DRAFT) || ''; } catch (e) {}
+const count = () => { $('cnt').textContent = msg.value.length + ' / 2000'; };
+count();
+msg.addEventListener('input', () => { count(); rstat.textContent = ''; try { localStorage.setItem(DRAFT, msg.value); } catch (e) {} });
+function status(t, err) { rstat.textContent = t; rstat.classList.toggle('err', !!err); }
+$('replyForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const text = msg.value.trim();
+  if (!text) { status('Write something first.', true); msg.focus(); return; }
+  if (!REPLY_KEY) { status('Replies are not set up yet. Please send this to Jef directly.', true); return; }
+  sendBtn.disabled = true; sendBtn.textContent = 'SENDING...'; status('');
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ access_key: REPLY_KEY, subject: 'Cheng replied to your letter', from_name: 'Cheng (letter reply)', message: text })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.success) throw new Error('send failed');
+    try { localStorage.removeItem(DRAFT); } catch (e) {}
+    msg.value = ''; count();
+    $('replyForm').hidden = true; $('sentBox').hidden = false;
+    tune([659, 784, 1047]);
+  } catch (err) {
+    status('Could not send. Check your internet and try again.', true);
+  } finally {
+    sendBtn.disabled = false; sendBtn.innerHTML = 'SEND ' + ICON.play;
+  }
+});
+$('againReply').addEventListener('click', () => { $('sentBox').hidden = true; $('replyForm').hidden = false; msg.focus(); });
 }
 </script>
 </body>
