@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Message For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, playful, a handheld-game love note
+   IDEA: an 8-bit RPG "new message" — envelope item, dialogue box, achievement screen
+   PICTURE: big pixel envelope with a heart seal that flips open and lifts the letter
+   COLOUR and TYPE: bubblegum pink field, plum ink, hot-pink accent, cream paper; Press Start 2P + Pixelify Sans
+   LAYOUT: one centred screen at a time — start, read, the end */
+:root{color-scheme:light;--bg:#ffd1e1;--ink:#3b1f4a;--pink:#ff5c8a;--soft:#ff9fbd;--paper:#fff8ec;--lav:#a98bff;--sh:rgba(59,31,74,.28)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;
+  background-image:linear-gradient(rgba(255,255,255,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.4) 2px,transparent 2px);background-size:28px 28px;-webkit-tap-highlight-color:transparent}
+.pf{font-family:"Press Start 2P",monospace;letter-spacing:0}
+.px{box-shadow:-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),8px 4px 0 0 var(--sh),4px 8px 0 0 var(--sh)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.fh{position:absolute;bottom:-40px;width:var(--s,18px);fill:var(--c,#ff5c8a);opacity:.75;animation:rise var(--d,12s) linear var(--w,0s) infinite;image-rendering:pixelated}
+@keyframes rise{0%{transform:translateY(0)}50%{transform:translate(14px,-55vh)}100%{transform:translateY(-115vh)}}
+.st{position:absolute;width:6px;height:6px;background:#fff;box-shadow:6px 0 #fff,-6px 0 #fff,0 6px #fff,0 -6px #fff;animation:tw 2.4s steps(2) var(--w,0s) infinite}
+@keyframes tw{50%{opacity:.15}}
+</style>
+<div class="sky" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute"><symbol id="h" viewBox="0 0 7 6"><path d="M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z"/></symbol></svg>
+  <svg class="fh" style="left:6%;--d:14s;--w:-2s" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <svg class="fh" style="left:18%;--d:11s;--w:-7s;--s:12px;--c:#a98bff" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <svg class="fh" style="left:33%;--d:16s;--w:-11s;--s:24px" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <svg class="fh" style="left:52%;--d:13s;--w:-4s;--s:14px;--c:#fff" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <svg class="fh" style="left:68%;--d:15s;--w:-9s;--c:#a98bff" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <svg class="fh" style="left:82%;--d:12s;--w:-1s;--s:22px" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <svg class="fh" style="left:93%;--d:17s;--w:-13s;--s:12px;--c:#fff" viewBox="0 0 7 6"><use href="#h"/></svg>
+  <i class="st" style="left:12%;top:16%"></i><i class="st" style="left:86%;top:12%;--w:-1s"></i>
+  <i class="st" style="left:74%;top:58%;--w:-.6s"></i><i class="st" style="left:9%;top:70%;--w:-1.7s"></i>
+</div>
+
+<style>
+.hud{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px max(4vw,14px);font-size:13px}
+.hud b{display:inline-flex;gap:8px;align-items:center;font-weight:400}
+.hud svg{width:18px;fill:var(--pink)}
+.snd{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:0;padding:9px 12px;min-height:40px;cursor:pointer}
+.snd:focus-visible,.btn:focus-visible{outline:3px dashed var(--lav);outline-offset:8px}
+</style>
+<header class="hud pf">
+  <a class="snd px pf tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener">▶ TAHANAN</a>
+  <button class="snd px pf" id="snd" aria-pressed="true">♪ ON</button>
+</header>
+
+<style>
+main{position:relative;z-index:1;min-height:100dvh;display:grid;place-items:center;padding:84px 18px 40px}
+.scr{width:min(560px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px}
+.scr[hidden]{display:none}
+.tag{font-size:13px;line-height:1.9;color:var(--ink);background:var(--paper);padding:8px 14px}
+h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;color:var(--ink);text-shadow:3px 3px 0 #fff}
+.sub{margin:-6px 0 0;font-size:18px}
+.env{width:min(76vw,300px);margin-top:calc(min(76vw,300px) * -.3);overflow:visible;image-rendering:pixelated;animation:bob 1.6s steps(2) infinite}
+.env *{transform-box:fill-box}
+#flap{transform-origin:50% 0;transition:transform .45s steps(4)}
+#seal{transform-origin:50% 50%;transition:transform .25s steps(3),opacity .25s}
+.open .env{animation:none}
+#paper,#cover{transition:transform .7s steps(7),opacity .2s}
+.open #cover{opacity:0}
+.open #seal{transform:scale(1.8);opacity:0}
+.open #flap{transform:scaleY(-1)}
+.rise #paper{transform:translateY(-11px)}
+.bye{transition:transform .5s steps(5),opacity .5s;transform:scale(1.25);opacity:0}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.btn{font:inherit;font-family:"Press Start 2P",monospace;font-size:14px;line-height:1.4;color:#fff;background:var(--pink);border:0;padding:14px 20px;min-height:48px;cursor:pointer;transition:transform .08s}
+.btn:active{transform:translate(4px,4px)}
+.btn.alt{background:var(--paper);color:var(--ink)}
+.blink{animation:bl 1s steps(2) infinite}
+@keyframes bl{50%{opacity:.35}}
+</style>
+<main>
+<section class="scr" id="start">
+  <span class="tag pf px">★ 1 NEW MESSAGE ★</span>
+  <svg class="env" id="env" viewBox="0 -14 32 40" shape-rendering="crispEdges" aria-label="A pink pixel envelope sealed with a heart">
+    <rect x="1" y="5" width="30" height="19" fill="#3b1f4a"/>
+    <rect x="2" y="6" width="28" height="17" fill="#e2779a"/>
+    <g id="paper">
+      <rect x="5" y="7" width="22" height="16" fill="#3b1f4a"/>
+      <rect x="6" y="8" width="20" height="15" fill="#fff8ec"/>
+      <rect x="8" y="10" width="16" height="1" fill="#f6c2d3"/>
+      <rect x="8" y="12" width="12" height="1" fill="#f6c2d3"/>
+      <use href="#h" x="13" y="14" width="6" height="5" fill="#ff5c8a"/>
+    </g>
+    <rect id="cover" x="2" y="6" width="28" height="9" fill="#ff9fbd"/>
+    <rect x="2" y="14" width="28" height="9" fill="#ff9fbd"/>
+    <rect x="2" y="14" width="28" height="1" fill="#3b1f4a"/>
+    <rect x="3" y="16" width="5" height="1" fill="#ffd1e1"/>
+    <rect x="1" y="23" width="30" height="1" fill="#3b1f4a"/>
+    <g id="flap">
+      <rect x="1" y="5" width="30" height="1" fill="#3b1f4a"/><rect x="3" y="6" width="26" height="1" fill="#3b1f4a"/>
+      <rect x="5" y="7" width="22" height="1" fill="#3b1f4a"/><rect x="7" y="8" width="18" height="1" fill="#3b1f4a"/>
+      <rect x="9" y="9" width="14" height="1" fill="#3b1f4a"/><rect x="11" y="10" width="10" height="1" fill="#3b1f4a"/>
+      <rect x="13" y="11" width="6" height="1" fill="#3b1f4a"/><rect x="15" y="12" width="2" height="1" fill="#3b1f4a"/>
+      <rect x="5" y="6" width="22" height="1" fill="#ff7aa2"/><rect x="7" y="7" width="18" height="1" fill="#ff7aa2"/>
+      <rect x="9" y="8" width="14" height="1" fill="#ff7aa2"/><rect x="11" y="9" width="10" height="1" fill="#ff7aa2"/>
+      <rect x="13" y="10" width="6" height="1" fill="#ff7aa2"/><rect x="15" y="11" width="2" height="1" fill="#ff7aa2"/>
+    </g>
+    <g id="seal"><use href="#h" x="12" y="9" width="8" height="7" fill="#3b1f4a"/><use href="#h" x="13" y="10" width="6" height="5" fill="#ff2e6a"/></g>
+  </svg>
+  <h1 class="pf" id="hello">For Cheng</h1>
+  <p class="sub" id="fromline">You have a message from Jef.</p>
+  <button class="btn px blink" id="openBtn">▶ OPEN MESSAGE</button>
+</section>
+
+<style>
+#read{gap:20px}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.lives{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.lives svg{width:16px;fill:rgba(59,31,74,.18)}
+.lives svg.on{fill:var(--pink)}
+.box{position:relative;width:100%;background:var(--paper);padding:28px 24px 44px;text-align:left;cursor:pointer;min-height:220px}
+.who{position:absolute;top:-18px;left:16px;font-size:12px;background:var(--lav);color:#fff;padding:8px 12px}
+.txt{display:grid;font-size:clamp(17px,4.4vw,20px);line-height:1.6}
+.txt p{grid-area:1/1;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ghost{visibility:hidden}
+.car{position:absolute;right:20px;bottom:14px;color:var(--pink);font-size:14px;animation:dn .7s steps(2) infinite;opacity:0}
+.done .car{opacity:1}
+@keyframes dn{50%{transform:translateY(4px)}}
+.nav{width:100%;display:flex;justify-content:space-between;gap:16px}
+.nav .btn[disabled]{visibility:hidden}
+.hint{font-size:15px;margin:-6px 0 0;opacity:.75}
+.in{animation:pop .35s steps(4)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+</style>
+<section class="scr" id="read" hidden>
+  <div class="top pf"><span id="count">1/5</span><span class="lives" id="lives"></span></div>
+  <div class="box px in" id="box" role="button" tabindex="0" aria-live="polite" aria-label="Letter text. Tap to show the whole paragraph.">
+    <span class="who pf px" id="who">JEF</span>
+    <div class="txt"><p class="ghost" id="ghost"></p><p id="live"></p></div>
+    <span class="car pf" aria-hidden="true">▼</span>
+  </div>
+  <div class="nav">
+    <button class="btn alt px" id="backBtn">◀ BACK</button>
+    <button class="btn px" id="nextBtn">SKIP ▶▶</button>
+  </div>
+  <p class="hint" id="hint">Tap the box to skip the typing</p>
+</section>
+
+<style>
+#end .big{width:min(48vw,190px);fill:var(--pink);image-rendering:pixelated;animation:beat 1s steps(2) infinite;filter:drop-shadow(6px 6px 0 var(--sh))}
+@keyframes beat{50%{transform:scale(1.1)}}
+.ach{display:flex;flex-direction:column;gap:10px;background:var(--paper);padding:18px 22px;width:100%}
+.ach small{font-size:12px;color:var(--lav)}
+.ach strong{font-size:clamp(15px,4.2vw,19px);line-height:1.5;font-weight:400}
+.sign{margin:0;font-size:20px}
+</style>
+<section class="scr" id="end" hidden>
+  <svg class="big" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg>
+  <div class="ach px in pf"><small>★ ACHIEVEMENT UNLOCKED ★</small><strong id="ach">Someone is rooting for you</strong></div>
+  <p class="sign" id="sign"></p>
+  <p class="hint" style="margin:0">Tahanan by Adie (instrumental), opens in YouTube</p>
+  <a class="btn alt px tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener" style="text-decoration:none">♪ A SONG FOR YOU</a>
+  <button class="btn px" id="againBtn">↺ READ AGAIN</button>
+</section>
+</main>
+
+<script>
+{
+/* ============ EDIT YOUR LETTER HERE ============ */
+const LETTER = {
+  to: "Cheng",
+  from: "Jef",
+  achievement: "Someone is rooting for you",
+  signoff: "— Jef ♥",
+  paragraphs: [
+    "Merry Christmas, Cheng! ❤️\n\nI hope this jacket brings you a little warmth and comfort, especially on days when things get a little too overwhelming.",
+    "I know you've been through a lot, and I know there are days when everything feels like there's just too much to handle. I may not know every little thing you're going through, but I hope you know that I'm genuinely proud of you. Proud of how far you've come, how you keep showing up despite everything, and how you continue to fight even on days when things aren't easy.",
+    "I hope you never forget that you deserve to rest, too. You don't always have to be strong, productive, or have everything figured out. You are allowed to slow down, take a breath, and give yourself the same kindness you so freely deserve. You don't have to accomplish something every day to be worthy of a little happiness.",
+    "I hope this jacket reminds you of that, even in the simplest way. Whenever you wear it, I hope you feel a little warmer, a little more comfortable, and maybe even a little reminded that someone is quietly rooting for you.",
+    "And there's something else I want to tell you.",
+    "I genuinely like you, Cheng. I think you already know that, but I still wanted to say it properly. I admire you, not just because of the things you do, but also because of the person you are.",
+    "I understand that you're not looking for anything right now, and I respect that. Please don't ever feel pressured by this gift, this letter, or any of the things I've done for you. I'm not expecting anything in return, and you don't owe me anything because of how I feel.",
+    "I simply wanted to make you smile and remind you that you deserve good things, too. Take your time, focus on yourself, and enjoy the things that make you happy. I'll continue cheering you on, regardless of where things go.",
+    "Thank you for being you, Cheng. I hope this Christmas brings you the peace, happiness, and warmth that you deserve.\n\nMerry Christmas once again!\n\nTake care always. :)"
+  ]
+};
+/* =============================================== */
+
+const $ = id => document.getElementById(id);
+const P = LETTER.paragraphs, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let idx = 0, timer = null, typing = false, sound = true, ac = null;
+
+$('hello').textContent = 'For ' + LETTER.to;
+$('fromline').textContent = 'You have a message from ' + LETTER.from + '.';
+$('who').textContent = LETTER.from.toUpperCase();
+$('ach').textContent = LETTER.achievement;
+$('sign').textContent = LETTER.signoff;
+$('lives').innerHTML = P.map(() => '<svg viewBox="0 0 7 6"><use href="#h"/></svg>').join('');
+
+function beep(f, d = .05, vol = .035, type = 'square') {
+  if (!sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime;
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + d + .02);
+  } catch (e) {}
+}
+const tune = notes => notes.forEach((n, i) => setTimeout(() => beep(n, .14, .05), i * 110));
+
+/* original 8-bit lullaby: slow, warm, loops softly while she reads */
+const BPM = 76, B = 60 / BPM, M = { D4: 62, E4: 64, F4: 65, G4: 67, A4: 69, B4: 71, C5: 72, D5: 74, E5: 76, C4: 60 };
+const CH = { C: [48, 55, 60], Am: [45, 52, 57], F: [41, 48, 53], G: [43, 50, 55], Em: [40, 47, 52] };
+const BARS = ['C','Am','F','G','C','Em','F','G','Am','F','C','G','F','G','C','C'];
+const MEL = [
+  [['E4',1],['G4',1],['C5',1.5],['B4',.5]], [['A4',2],['G4',1],['E4',1]], [['F4',1],['A4',1],['C5',1],['A4',1]], [['G4',3],[0,1]],
+  [['E4',1],['G4',1],['E5',1.5],['D5',.5]], [['B4',2],['G4',1],['B4',1]], [['A4',1],['C5',1],['D5',1],['C5',1]], [['D5',3],[0,1]],
+  [['C5',1],['E5',1],['D5',1],['C5',1]], [['A4',2],['C5',1],['A4',1]], [['G4',1],['E4',1],['G4',1],['C5',1]], [['B4',2],['D5',2]],
+  [['A4',1],['G4',1],['F4',1],['A4',1]], [['G4',1.5],['F4',.5],['E4',1],['D4',1]], [['E4',1],['D4',1],['C4',2]], [[0,4]]
+];
+const LOOP = BARS.length * 4 * B, hz = m => 440 * 2 ** ((m - 69) / 12);
+let music = null, opened = false;
+function tone(f, t, d, type, vol, out) {
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .02);
+  g.gain.exponentialRampToValueAtTime(vol * .35, t + d * .7); g.gain.exponentialRampToValueAtTime(.0001, t + d + .25);
+  o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .3);
+}
+function playLoop(t0, out) {
+  BARS.forEach((c, bar) => {
+    const [r, fi, oc] = CH[c], bt = t0 + bar * 4 * B;
+    [r, fi, oc, fi, r, fi, oc, fi].forEach((n, i) => tone(hz(n), bt + i * B / 2, B / 2, 'sine', .12, out));
+    let at = bt;
+    for (const [n, len] of MEL[bar]) { if (n) tone(hz(M[n]), at, len * B, 'triangle', .24, out); at += len * B; }
+  });
+}
+function startMusic() {
+  if (!sound || music) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    if (ac.state === 'suspended') ac.resume();
+    const master = ac.createGain(), now = ac.currentTime;
+    master.gain.setValueAtTime(0, now); master.gain.linearRampToValueAtTime(.9, now + 2.5);
+    master.connect(ac.destination);
+    music = { master, timer: null };
+    let t = now + .6;
+    const loop = () => { playLoop(t, master); t += LOOP; music.timer = setTimeout(loop, (t - ac.currentTime - 3) * 1000); };
+    loop();
+  } catch (e) { music = null; }
+}
+function stopMusic() {
+  if (!music) return;
+  const m = music.master, now = ac.currentTime;
+  clearTimeout(music.timer); music = null;
+  m.gain.cancelScheduledValues(now); m.gain.setValueAtTime(m.gain.value, now); m.gain.linearRampToValueAtTime(0, now + .4);
+  setTimeout(() => m.disconnect(), 600);
+}
+function setSound(on) {
+  sound = on;
+  $('snd').textContent = on ? '♪ ON' : '♪ OFF';
+  $('snd').setAttribute('aria-pressed', on);
+  if (on) { beep(660, .06, .04); if (opened) startMusic(); } else stopMusic();
+}
+
+function show(id) {
+  for (const s of ['start', 'read', 'end']) $(s).hidden = s !== id;
+}
+
+function render() {
+  const text = P[idx];
+  $('count').textContent = (idx + 1) + '/' + P.length;
+  [...$('lives').children].forEach((h, i) => h.classList.toggle('on', i <= idx));
+  $('ghost').textContent = P.reduce((a, b) => b.length > a.length ? b : a);
+  $('backBtn').disabled = idx === 0;
+  const box = $('box');
+  box.classList.remove('in', 'done'); void box.offsetWidth; box.classList.add('in');
+  clearInterval(timer);
+  if (reduce) { $('live').textContent = text; finish(); return; }
+  let i = 0; typing = true;
+  $('live').textContent = '';
+  $('nextBtn').textContent = 'SKIP ▶▶';
+  $('hint').style.visibility = 'visible';
+  timer = setInterval(() => {
+    i++;
+    $('live').textContent = text.slice(0, i);
+    if (i % 2 === 0 && text[i - 1] !== ' ') beep(520 + Math.random() * 180, .03, .025);
+    if (i >= text.length) finish();
+  }, 32);
+}
+
+function finish() {
+  clearInterval(timer); typing = false;
+  $('live').textContent = P[idx];
+  $('box').classList.add('done');
+  $('nextBtn').textContent = idx === P.length - 1 ? '♥ FINISH' : 'NEXT ▶';
+  $('hint').style.visibility = 'hidden';
+}
+
+function next() {
+  if (typing) { finish(); return; }
+  if (idx < P.length - 1) { idx++; beep(880, .07, .04); render(); }
+  else { show('end'); tune([523, 659, 784, 1047, 784, 1047]); }
+}
+
+$('openBtn').addEventListener('click', () => {
+  const st = $('start');
+  $('openBtn').disabled = true; $('openBtn').classList.remove('blink');
+  tune([523, 659, 784, 1047]);
+  opened = true; startMusic();
+  st.classList.add('open');
+  const wait = reduce ? 0 : 1;
+  setTimeout(() => { const env = $('env'); env.insertBefore($('flap'), $('paper')); st.classList.add('rise'); }, 480 * wait);
+  setTimeout(() => $('env').classList.add('bye'), 1300 * wait);
+  setTimeout(() => { show('read'); idx = 0; render(); }, 1800 * wait);
+});
+$('nextBtn').addEventListener('click', next);
+$('box').addEventListener('click', () => { if (typing) finish(); });
+$('box').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });
+$('backBtn').addEventListener('click', () => { if (idx > 0) { idx--; beep(440, .07, .04); render(); finish(); } });
+$('againBtn').addEventListener('click', () => { idx = 0; show('read'); beep(660, .08, .04); render(); });
+document.addEventListener('keydown', e => {
+  if ($('read').hidden) return;
+  if (e.key === 'ArrowRight') next();
+  if (e.key === 'ArrowLeft') $('backBtn').click();
+});
+$('snd').addEventListener('click', () => setSound(!sound));
+document.querySelectorAll('.tah').forEach(a => a.addEventListener('click', () => { if (music) setSound(false); }));
+}
+</script>
+</body>
+</html>
