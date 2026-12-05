@@ -170,11 +170,26 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
   <svg class="big" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg>
   <div class="ach px in pf"><small><svg class="i" aria-hidden="true"><use href="#i-star"/></svg> ACHIEVEMENT UNLOCKED <svg class="i" aria-hidden="true"><use href="#i-star"/></svg></small><strong id="ach">Someone is rooting for you</strong></div>
   <p class="sign"><span id="sign"></span> <svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg></p>
-  <p class="hint" style="margin:0">Tahanan by Adie (instrumental), opens in YouTube</p>
+  <p class="hint" style="margin:0">Tahanan by Adie (instrumental)</p>
   <a class="btn alt px tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener" style="text-decoration:none"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg> A SONG FOR YOU</a>
   <button class="btn px" id="againBtn"><svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg> READ AGAIN</button>
 </section>
 </main>
+
+<style>
+.dock{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:5;width:min(92vw,330px);background:var(--paper);padding:8px}
+.dock[hidden]{display:none}
+.dock .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10px;margin-bottom:6px}
+.dock .bar span{display:inline-flex;align-items:center;gap:8px}
+.dock .x{font:inherit;font-size:13px;color:var(--ink);background:var(--soft);border:0;width:36px;height:36px;cursor:pointer}
+.vid{position:relative;aspect-ratio:16/9;background:var(--ink)}
+.vid iframe,.vid>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+body.docked main{padding-bottom:calc(min(92vw,330px) * .5625 + 84px)}
+</style>
+<aside class="dock px pf" id="dock" hidden aria-label="Now playing: Tahanan">
+  <div class="bar"><span><svg class="i" aria-hidden="true"><use href="#i-note"/></svg>NOW PLAYING: TAHANAN</span><button class="x px pf" id="dockX" aria-label="Stop and close the player">X</button></div>
+  <div class="vid"><div id="yt"></div></div>
+</aside>
 
 <script>
 {
@@ -270,11 +285,59 @@ function stopMusic() {
   m.gain.cancelScheduledValues(now); m.gain.setValueAtTime(m.gain.value, now); m.gain.linearRampToValueAtTime(0, now + .4);
   setTimeout(() => m.disconnect(), 600);
 }
+/* Tahanan plays inside the page through YouTube's official embed; if the
+   embed is blocked or not ready, the 8-bit lullaby plays and the link opens YouTube */
+const YT_ID = 'vh3quIt8Xn8';
+let yt = null, ytReady = false, ytFailed = false, ytOn = false;
+window.onYouTubeIframeAPIReady = () => {
+  try {
+    yt = new YT.Player('yt', {
+      videoId: YT_ID,
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
+      events: {
+        onReady: () => { ytReady = true; },
+        onError: () => { ytFailed = true; closeDock(); if (sound && opened) startMusic(); },
+        onStateChange: e => { if (e.data === 0) yt.playVideo(); }
+      }
+    });
+  } catch (e) { ytFailed = true; }
+};
+(function () {
+  const tag = document.createElement('script');
+  tag.src = 'https://www.youtube.com/iframe_api';
+  tag.onerror = () => { ytFailed = true; };
+  document.head.appendChild(tag);
+})();
+const ytUsable = () => ytReady && !ytFailed;
+function playTahanan() {
+  if (!ytUsable()) return false;
+  stopMusic();
+  $('dock').hidden = false; document.body.classList.add('docked');
+  try { yt.playVideo(); } catch (e) {}
+  ytOn = true;
+  if (!sound) { sound = true; label(); }
+  return true;
+}
+function closeDock() {
+  try { yt && yt.pauseVideo(); } catch (e) {}
+  ytOn = false;
+  $('dock').hidden = true; document.body.classList.remove('docked');
+}
+function label() {
+  $('snd').innerHTML = ICON.note + '&nbsp;' + (sound ? 'ON' : 'OFF');
+  $('snd').setAttribute('aria-pressed', sound);
+}
+function startSong() { if (!playTahanan()) startMusic(); }
 function setSound(on) {
-  sound = on;
-  $('snd').innerHTML = ICON.note + '&nbsp;' + (on ? 'ON' : 'OFF');
-  $('snd').setAttribute('aria-pressed', on);
-  if (on) { beep(660, .06, .04); if (opened) startMusic(); } else stopMusic();
+  sound = on; label();
+  if (on) {
+    beep(660, .06, .04);
+    if (ytOn) { try { yt.playVideo(); } catch (e) {} }
+    else if (opened) startMusic();
+  } else {
+    stopMusic();
+    if (ytOn) { try { yt.pauseVideo(); } catch (e) {} }
+  }
 }
 
 function show(id) {
@@ -321,7 +384,7 @@ $('openBtn').addEventListener('click', () => {
   const st = $('start');
   $('openBtn').disabled = true; $('openBtn').classList.remove('blink');
   tune([523, 659, 784, 1047]);
-  opened = true; startMusic();
+  opened = true; if (sound) startSong();
   st.classList.add('open');
   const wait = reduce ? 0 : 1;
   setTimeout(() => { const env = $('env'); env.insertBefore($('flap'), $('paper')); st.classList.add('rise'); }, 480 * wait);
@@ -339,7 +402,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') $('backBtn').click();
 });
 $('snd').addEventListener('click', () => setSound(!sound));
-document.querySelectorAll('.tah').forEach(a => a.addEventListener('click', () => { if (music) setSound(false); }));
+document.querySelectorAll('.tah').forEach(a => a.addEventListener('click', e => {
+  if (playTahanan()) { e.preventDefault(); return; }
+  if (music) setSound(false);
+}));
+$('dockX').addEventListener('click', closeDock);
 }
 </script>
 </body>
