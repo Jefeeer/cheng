@@ -288,15 +288,15 @@ function stopMusic() {
 /* Tahanan plays inside the page through YouTube's official embed; if the
    embed is blocked or not ready, the 8-bit lullaby plays and the link opens YouTube */
 const YT_ID = 'vh3quIt8Xn8';
-let yt = null, ytReady = false, ytFailed = false, ytOn = false;
+let yt = null, ytReady = false, ytFailed = false, ytOn = false, ytWant = false, ytWait = null;
 window.onYouTubeIframeAPIReady = () => {
   try {
     yt = new YT.Player('yt', {
       videoId: YT_ID,
       playerVars: { playsinline: 1, rel: 0, modestbranding: 1 },
       events: {
-        onReady: () => { ytReady = true; },
-        onError: () => { ytFailed = true; closeDock(); if (sound && opened) startMusic(); },
+        onReady: () => { ytReady = true; clearTimeout(ytWait); if (ytWant) { try { yt.playVideo(); } catch (e) {} } },
+        onError: () => { ytFail(); },
         onStateChange: e => { if (e.data === 0) yt.playVideo(); }
       }
     });
@@ -305,22 +305,27 @@ window.onYouTubeIframeAPIReady = () => {
 (function () {
   const tag = document.createElement('script');
   tag.src = 'https://www.youtube.com/iframe_api';
-  tag.onerror = () => { ytFailed = true; };
+  tag.onerror = () => { ytFail(); };
   document.head.appendChild(tag);
 })();
-const ytUsable = () => ytReady && !ytFailed;
+function ytFail() {
+  if (ytFailed) return;
+  ytFailed = true; ytWant = false; clearTimeout(ytWait);
+  closeDock(); if (sound && opened) startMusic();
+}
 function playTahanan() {
-  if (!ytUsable()) return false;
+  if (ytFailed) return false;
   stopMusic();
   $('dock').hidden = false; document.body.classList.add('docked');
-  try { yt.playVideo(); } catch (e) {}
-  ytOn = true;
+  ytWant = true; ytOn = true;
+  if (ytReady) { try { yt.playVideo(); } catch (e) {} }
+  else { clearTimeout(ytWait); ytWait = setTimeout(() => { if (!ytReady) ytFail(); }, 8000); }
   if (!sound) { sound = true; label(); }
   return true;
 }
 function closeDock() {
-  try { yt && yt.pauseVideo(); } catch (e) {}
-  ytOn = false;
+  try { yt && ytReady && yt.pauseVideo(); } catch (e) {}
+  ytOn = false; ytWant = false;
   $('dock').hidden = true; document.body.classList.remove('docked');
 }
 function label() {
