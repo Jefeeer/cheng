@@ -19,6 +19,8 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip;
   background-image:linear-gradient(rgba(255,255,255,.4) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.4) 2px,transparent 2px);background-size:28px 28px;-webkit-tap-highlight-color:transparent}
 .pf{font-family:"Press Start 2P",monospace;letter-spacing:0}
+.i{display:inline-block;width:.9em;height:.9em;vertical-align:-.08em;fill:currentColor;shape-rendering:crispEdges;flex:none}
+.i.w{width:1.1em}
 .px{box-shadow:-4px 0 0 0 var(--ink),4px 0 0 0 var(--ink),0 -4px 0 0 var(--ink),0 4px 0 0 var(--ink),8px 4px 0 0 var(--sh),4px 8px 0 0 var(--sh)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -33,7 +35,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Pixelify San
 @keyframes tw{50%{opacity:.15}}
 </style>
 <div class="sky" aria-hidden="true">
-  <svg width="0" height="0" style="position:absolute"><symbol id="h" viewBox="0 0 7 6"><path d="M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z"/></symbol></svg>
+  <svg width="0" height="0" style="position:absolute"><symbol id="i-play" viewBox="0 0 8 8"><path d="M1 0h1v8h-1zM2 1h1v6h-1zM3 2h1v4h-1zM4 3h1v2h-1z"/></symbol>
+    <symbol id="i-back" viewBox="0 0 8 8"><path d="M6 0h1v8h-1zM5 1h1v6h-1zM4 2h1v4h-1zM3 3h1v2h-1z"/></symbol>
+    <symbol id="i-ff" viewBox="0 0 10 8"><path d="M0 1h1v6h-1zM1 2h1v4h-1zM2 3h1v2h-1zM5 1h1v6h-1zM6 2h1v4h-1zM7 3h1v2h-1z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 8 8"><path d="M3 0h2v2h-2zM0 2h8v1h-8zM1 3h6v1h-6zM2 4h4v1h-4zM1 5h6v1h-6zM1 6h2v1h-2zM5 6h2v1h-2zM0 7h2v1h-2zM6 7h2v1h-2z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 8 8"><path d="M4 0h1v6h-1zM5 0h2v1h-2zM6 1h1v1h-1zM1 5h3v2h-3zM2 7h1v1h-1z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 8 8"><path d="M0 2h8v1h-8zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2z"/></symbol>
+    <symbol id="h" viewBox="0 0 7 6"><path d="M1 0h2v1h-2zM4 0h2v1h-2zM0 1h7v2h-7zM1 3h5v1h-5zM2 4h3v1h-3zM3 5h1v1h-1z"/></symbol></svg>
   <svg class="fh" style="left:6%;--d:14s;--w:-2s" viewBox="0 0 7 6"><use href="#h"/></svg>
   <svg class="fh" style="left:18%;--d:11s;--w:-7s;--s:12px;--c:#a98bff" viewBox="0 0 7 6"><use href="#h"/></svg>
   <svg class="fh" style="left:33%;--d:16s;--w:-11s;--s:24px" viewBox="0 0 7 6"><use href="#h"/></svg>
@@ -46,15 +54,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.55 "Pixelify San
 </div>
 
 <style>
-.hud{position:fixed;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px max(4vw,14px);font-size:13px}
-.hud b{display:inline-flex;gap:8px;align-items:center;font-weight:400}
-.hud svg{width:18px;fill:var(--pink)}
+.hud{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px max(4vw,14px);font-size:13px}
 .snd{display:inline-flex;align-items:center;text-decoration:none;font:inherit;font-size:13px;color:var(--ink);background:var(--paper);border:0;padding:9px 12px;min-height:40px;cursor:pointer}
 .snd:focus-visible,.btn:focus-visible{outline:3px dashed var(--lav);outline-offset:8px}
 </style>
 <header class="hud pf">
-  <a class="snd px pf tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener">▶ TAHANAN</a>
-  <button class="snd px pf" id="snd" aria-pressed="true">♪ ON</button>
+  <a class="snd px pf tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg>&nbsp;TAHANAN</a>
+  <button class="snd px pf" id="snd" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg>&nbsp;ON</button>
 </header>
 
 <style>
@@ -64,7 +70,7 @@ main{position:relative;z-index:1;min-height:100dvh;display:grid;place-items:cent
 .tag{font-size:13px;line-height:1.9;color:var(--ink);background:var(--paper);padding:8px 14px}
 h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;color:var(--ink);text-shadow:3px 3px 0 #fff}
 .sub{margin:-6px 0 0;font-size:18px}
-.env{width:min(76vw,300px);margin-top:calc(min(76vw,300px) * -.3);overflow:visible;image-rendering:pixelated;animation:bob 1.6s steps(2) infinite}
+.env{--ew:min(76vw,300px,46vh);width:var(--ew);margin-top:calc(var(--ew) * -.3);overflow:visible;image-rendering:pixelated;animation:bob 1.6s steps(2) infinite}
 .env *{transform-box:fill-box}
 #flap{transform-origin:50% 0;transition:transform .45s steps(4)}
 #seal{transform-origin:50% 50%;transition:transform .25s steps(3),opacity .25s}
@@ -76,15 +82,17 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
 .rise #paper{transform:translateY(-11px)}
 .bye{transition:transform .5s steps(5),opacity .5s;transform:scale(1.25);opacity:0}
 @keyframes bob{50%{transform:translateY(-6px)}}
-.btn{font:inherit;font-family:"Press Start 2P",monospace;font-size:14px;line-height:1.4;color:#fff;background:var(--pink);border:0;padding:14px 20px;min-height:48px;cursor:pointer;transition:transform .08s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;font:inherit;font-family:"Press Start 2P",monospace;font-size:14px;line-height:1.4;color:#fff;background:var(--pink);border:0;padding:14px 20px;min-height:48px;cursor:pointer;transition:transform .08s}
 .btn:active{transform:translate(4px,4px)}
+@media(max-width:370px){.btn{font-size:12px;padding:12px 14px}.hud{font-size:12px}.snd{font-size:12px;padding:8px 10px}}
+@media(max-height:500px) and (orientation:landscape){main{padding-top:72px}.scr{gap:12px}#start .tag{display:none}#start .env{--ew:min(76vw,300px,40vh)}main{padding-top:60px;padding-bottom:20px}}
 .btn.alt{background:var(--paper);color:var(--ink)}
 .blink{animation:bl 1s steps(2) infinite}
 @keyframes bl{50%{opacity:.35}}
 </style>
 <main>
 <section class="scr" id="start">
-  <span class="tag pf px">★ 1 NEW MESSAGE ★</span>
+  <span class="tag pf px"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg> 1 NEW MESSAGE <svg class="i" aria-hidden="true"><use href="#i-star"/></svg></span>
   <svg class="env" id="env" viewBox="0 -14 32 40" shape-rendering="crispEdges" aria-label="A pink pixel envelope sealed with a heart">
     <rect x="1" y="5" width="30" height="19" fill="#3b1f4a"/>
     <rect x="2" y="6" width="28" height="17" fill="#e2779a"/>
@@ -113,7 +121,7 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
   </svg>
   <h1 class="pf" id="hello">For Cheng</h1>
   <p class="sub" id="fromline">You have a message from Jef.</p>
-  <button class="btn px blink" id="openBtn">▶ OPEN MESSAGE</button>
+  <button class="btn px blink" id="openBtn"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg> OPEN MESSAGE</button>
 </section>
 
 <style>
@@ -127,7 +135,7 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
 .txt{display:grid;font-size:clamp(17px,4.4vw,20px);line-height:1.6}
 .txt p{grid-area:1/1;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
 .ghost{visibility:hidden}
-.car{position:absolute;right:20px;bottom:14px;color:var(--pink);font-size:14px;animation:dn .7s steps(2) infinite;opacity:0}
+.car{position:absolute;right:20px;bottom:14px;color:var(--pink);font-size:16px;line-height:1;animation:dn .7s steps(2) infinite;opacity:0}
 .done .car{opacity:1}
 @keyframes dn{50%{transform:translateY(4px)}}
 .nav{width:100%;display:flex;justify-content:space-between;gap:16px}
@@ -141,17 +149,17 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
   <div class="box px in" id="box" role="button" tabindex="0" aria-live="polite" aria-label="Letter text. Tap to show the whole paragraph.">
     <span class="who pf px" id="who">JEF</span>
     <div class="txt"><p class="ghost" id="ghost"></p><p id="live"></p></div>
-    <span class="car pf" aria-hidden="true">▼</span>
+    <span class="car" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span>
   </div>
   <div class="nav">
-    <button class="btn alt px" id="backBtn">◀ BACK</button>
-    <button class="btn px" id="nextBtn">SKIP ▶▶</button>
+    <button class="btn alt px" id="backBtn"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg> BACK</button>
+    <button class="btn px" id="nextBtn">SKIP <svg class="i w" aria-hidden="true"><use href="#i-ff"/></svg></button>
   </div>
   <p class="hint" id="hint">Tap the box to skip the typing</p>
 </section>
 
 <style>
-#end .big{width:min(48vw,190px);fill:var(--pink);image-rendering:pixelated;animation:beat 1s steps(2) infinite;filter:drop-shadow(6px 6px 0 var(--sh))}
+#end .big{width:min(48vw,190px,26vh);fill:var(--pink);image-rendering:pixelated;animation:beat 1s steps(2) infinite;filter:drop-shadow(6px 6px 0 var(--sh))}
 @keyframes beat{50%{transform:scale(1.1)}}
 .ach{display:flex;flex-direction:column;gap:10px;background:var(--paper);padding:18px 22px;width:100%}
 .ach small{font-size:12px;color:var(--lav)}
@@ -160,11 +168,11 @@ h1{font-size:clamp(20px,5.6vw,30px);line-height:1.35;margin:0;text-wrap:balance;
 </style>
 <section class="scr" id="end" hidden>
   <svg class="big" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg>
-  <div class="ach px in pf"><small>★ ACHIEVEMENT UNLOCKED ★</small><strong id="ach">Someone is rooting for you</strong></div>
-  <p class="sign" id="sign"></p>
+  <div class="ach px in pf"><small><svg class="i" aria-hidden="true"><use href="#i-star"/></svg> ACHIEVEMENT UNLOCKED <svg class="i" aria-hidden="true"><use href="#i-star"/></svg></small><strong id="ach">Someone is rooting for you</strong></div>
+  <p class="sign"><span id="sign"></span> <svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg></p>
   <p class="hint" style="margin:0">Tahanan by Adie (instrumental), opens in YouTube</p>
-  <a class="btn alt px tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener" style="text-decoration:none">♪ A SONG FOR YOU</a>
-  <button class="btn px" id="againBtn">↺ READ AGAIN</button>
+  <a class="btn alt px tah" href="https://www.youtube.com/watch?v=vh3quIt8Xn8" target="_blank" rel="noopener" style="text-decoration:none"><svg class="i" aria-hidden="true"><use href="#i-note"/></svg> A SONG FOR YOU</a>
+  <button class="btn px" id="againBtn"><svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg> READ AGAIN</button>
 </section>
 </main>
 
@@ -175,7 +183,7 @@ const LETTER = {
   to: "Cheng",
   from: "Jef",
   achievement: "Someone is rooting for you",
-  signoff: "— Jef ♥",
+  signoff: "From Jef",
   paragraphs: [
     "Merry Christmas, Cheng! ❤️\n\nI hope this jacket brings you a little warmth and comfort, especially on days when things get a little too overwhelming.",
     "I know you've been through a lot, and I know there are days when everything feels like there's just too much to handle. I may not know every little thing you're going through, but I hope you know that I'm genuinely proud of you. Proud of how far you've come, how you keep showing up despite everything, and how you continue to fight even on days when things aren't easy.",
@@ -191,6 +199,7 @@ const LETTER = {
 /* =============================================== */
 
 const $ = id => document.getElementById(id);
+const ICON = { note: '<svg class="i" aria-hidden="true"><use href="#i-note"/></svg>', ff: '<svg class="i w" aria-hidden="true"><use href="#i-ff"/></svg>', play: '<svg class="i" aria-hidden="true"><use href="#i-play"/></svg>', heart: '<svg class="i" viewBox="0 0 7 6" aria-hidden="true"><use href="#h"/></svg>' };
 const P = LETTER.paragraphs, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let idx = 0, timer = null, typing = false, sound = true, ac = null;
 
@@ -263,7 +272,7 @@ function stopMusic() {
 }
 function setSound(on) {
   sound = on;
-  $('snd').textContent = on ? '♪ ON' : '♪ OFF';
+  $('snd').innerHTML = ICON.note + '&nbsp;' + (on ? 'ON' : 'OFF');
   $('snd').setAttribute('aria-pressed', on);
   if (on) { beep(660, .06, .04); if (opened) startMusic(); } else stopMusic();
 }
@@ -284,7 +293,7 @@ function render() {
   if (reduce) { $('live').textContent = text; finish(); return; }
   let i = 0; typing = true;
   $('live').textContent = '';
-  $('nextBtn').textContent = 'SKIP ▶▶';
+  $('nextBtn').innerHTML = 'SKIP ' + ICON.ff;
   $('hint').style.visibility = 'visible';
   timer = setInterval(() => {
     i++;
@@ -298,7 +307,7 @@ function finish() {
   clearInterval(timer); typing = false;
   $('live').textContent = P[idx];
   $('box').classList.add('done');
-  $('nextBtn').textContent = idx === P.length - 1 ? '♥ FINISH' : 'NEXT ▶';
+  $('nextBtn').innerHTML = idx === P.length - 1 ? ICON.heart + ' FINISH' : 'NEXT ' + ICON.play;
   $('hint').style.visibility = 'hidden';
 }
 
